@@ -1,0 +1,35 @@
+# 群史官插件配置
+# 作者：沐久
+
+# 是否启用插件
+enabled: true
+
+# 要记录的群ID列表（留空则记录所有群）
+# groups:
+#   - 123456789
+#   - 987654321
+
+# 不记录的群ID列表（优先级更高）
+excludedGroups: []
+
+# 消息记录设置
+record:
+  # 每条消息最大字数限制（超过截断）
+  maxMsgLength: 500
+  # 单群单日最大存储条数
+  maxPerGroupPerDay: 10000
+
+# AI 总结设置
+ai:
+  # 是否启用AI总结
+  enabled: true
+  # API地址（推荐使用硅基流动免费API: https://api.siliconflow.cn）
+  apiUrl: 'https://api.siliconflow.cn/v1/chat/completions'
+  # API密钥（请到 https://cloud.siliconflow.cn 注册获取）
+  apiKey: 'your-api-key-here'
+  # 模型名称
+  model: 'Qwen/Qwen2.5-7B-Instruct'
+  # 最大生成token数
+  maxTokens: 1000
+  # 温度参数（0-1，越高越随机）
+  temperature: 0.7

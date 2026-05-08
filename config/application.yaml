@@ -1,0 +1,66 @@
+# 群史官插件配置
+# 作者：沐久
+# 此文件用于锅巴插件界面识别和管理
+
+# ========== 基本设置 ==========
+# 是否启用插件
+enabled: true
+
+# ========== 群组过滤 ==========
+# 要记录的群ID列表（留空则记录所有群）
+groups: []
+
+# 不记录的群ID列表（优先级更高）
+excludedGroups: []
+
+# ========== 记录设置 ==========
+record:
+  # 每条消息最大字数限制（超过截断）
+  maxMsgLength: 500
+  # 单群单日最大存储条数
+  maxPerGroupPerDay: 10000
+
+# ========== AI 总结设置 ==========
+ai:
+  # 是否启用AI总结
+  enabled: true
+  # API地址
+  apiUrl: 'https://api.siliconflow.cn/v1/chat/completions'
+  # API密钥
+  apiKey: 'your-api-key-here'
+  # 模型名称
+  model: 'Qwen/Qwen2.5-7B-Instruct'
+  # 最大生成token数
+  maxTokens: 1000
+  # 温度参数
+  temperature: 0.7
+
+# ========== 定时任务设置 ==========
+schedule:
+  # 是否启用每日自动总结
+  dailyEnabled: true
+  # 每日整理时间（cron格式：秒 分 时 日 月 星期）
+  dailyProcessCron: '0 0 0 * * *'
+  # 每日发送时间
+  dailySendCron: '0 0 9 * * *'
+  # 是否启用每月总结
+  monthlyEnabled: true
+  # 每月总结发送时间
+  monthlySendCron: '0 0 9 1 * *'
+  # 是否启用年终总结
+  yearlyEnabled: true
+  # 年终总结发送时间
+  yearlySendCron: '0 0 9 1 1 *'
+
+# ========== 消息格式设置 ==========
+format:
+  # 每日总结标题
+  dailyTitle: '🌅 早安！昨日群聊总结'
+  # 每月总结标题
+  monthlyTitle: '📅 月度总结来啦'
+  # 年终总结标题
+  yearlyTitle: '🎉 年终总结来啦'
+  # 总结前缀
+  summaryPrefix: '📝 总结：'
+  # 统计信息前缀
+  statsPrefix: '📊 数据：'

@@ -1,6 +1,5 @@
 /**
  * 群史官 - Yunzai-Bot V3 插件
- * 作者：沐久
  * 功能：静默记录群聊 → 每日/每月/每年自动总结 → 定时发送
  * 
  * 使用方法：
@@ -24,7 +23,7 @@ export class GroupHistorian extends plugin {
   constructor() {
     super({
       name: '群史官',
-      dsc: '群聊记录与总结 | 作者：沐久',
+      dsc: '群聊记录与总结',
       event: 'message',
       priority: 9999,
       rule: [
@@ -413,7 +412,7 @@ export class GroupHistorian extends plugin {
         `• 日均消息：${Math.round(stats.messages / stats.days)}条\n\n` +
         `🎊 感谢大家又一年的陪伴！\n` +
         `新的一年也要一起聊天呀~\n\n` +
-        `—— 群史官 | 作者：沐久`
+        `—— 群史官`
       
       try {
         await Bot.sendGroupMsg(parseInt(groupId), msg)
@@ -495,8 +494,7 @@ export class GroupHistorian extends plugin {
   }
 
   async showHelp() {
-    const helpMsg = `📖 群史官 使用指南\n` +
-      `作者：沐久\n\n` +
+    const helpMsg = `📖 群史官 使用指南\n\n` +
       `【定时功能】\n` +
       `• 每天00:00 自动整理当日聊天\n` +
       `• 每天09:00 发送昨日总结\n` +

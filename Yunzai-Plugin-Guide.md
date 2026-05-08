@@ -1,6 +1,5 @@
 # 群史官 - 云崽Bot插件开发指南
 
-> 作者：沐久
 > 功能：静默记录群聊 → 每日/每月/每年自动总结 → 定时发送
 
 ---
@@ -31,7 +30,7 @@ export class GroupHistorian extends plugin {
   constructor() {
     super({
       name: '群史官',
-      dsc: '群聊记录与总结 | 作者：沐久',
+      dsc: '群聊记录与总结',
       event: 'message',
       priority: 9999,  // 低优先级，确保其他命令先执行
       rule: [
